@@ -1,0 +1,3 @@
+pyicloud>=2026.12.3
+pystray
+Pillow

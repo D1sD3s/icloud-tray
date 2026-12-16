@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "icloud-tray"
+version = "0.1.0"
+description = "Unofficial iCloud Drive client for Linux: two-way folder sync from the system tray"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "D1sD3s" }]
+keywords = ["icloud", "icloud-drive", "icloud-linux", "linux", "ubuntu", "file-sync", "system-tray"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pyicloud>=2026.12.3",
+    "pystray",
+    "Pillow",
+]
+
+[project.urls]
+Homepage = "https://github.com/D1sD3s/icloud-tray"
+Issues = "https://github.com/D1sD3s/icloud-tray/issues"
+
+[project.scripts]
+icloud-tray = "icloud_tray.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["icloud_tray"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

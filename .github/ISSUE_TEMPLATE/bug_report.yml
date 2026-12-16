@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove your Apple ID, file names and anything else
+        private from logs before posting. Never post files from `~/.icloud-tray/session/`.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the command you start the app with.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Distribution, desktop and Python version
+      placeholder: Ubuntu 24.04, i3, Python 3.12
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: icloud-tray version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Relevant log lines
+      description: From `~/.icloud-tray/icloud_tray.log`
+      render: text
